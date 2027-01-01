@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +25,7 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Noto Sans KR", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
       background: var(--bg);
       line-height: 1.65;
@@ -33,6 +33,22 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+
+    /* Language visibility (same pattern as index.html; choice shared via localStorage 'lang') */
+    .ko { display: none; }
+    body.lang-ko .en { display: none; }
+    body.lang-ko .ko { display: initial; }
+    body.lang-ko div.ko { display: block; }
+    body.lang-ko { font-family: "Noto Sans KR", "Inter", sans-serif; }
+    .lang-toggle {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden;
+      font-size: 13px; font-weight: 600;
+    }
+    .lang-toggle button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 12px; cursor: pointer; font: inherit;
+    }
+    .lang-toggle button.active { background: var(--accent); color: #fff; }
 
     .topbar {
       position: sticky; top: 0; z-index: 50;
@@ -69,7 +85,7 @@
     table.qr { width: 100%; border-collapse: collapse; font-size: 14px; }
     table.qr th, table.qr td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
     table.qr th { color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; }
-    table.qr td .yr { color: var(--muted); white-space: nowrap; }
+    table.qr td.yr, table.qr td .yr { color: var(--muted); white-space: nowrap; }
     @media (max-width: 620px) { table.qr .hide-sm { display: none; } }
 
     /* Project card */
@@ -100,15 +116,620 @@
     footer { padding: 40px 0 60px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
   </style>
 </head>
-<body>
+<body class="lang-en">
   <div class="topbar">
     <a class="brand" href="index.html">Song Subeen</a>
     <nav class="nav">
-      <a href="index.html">← Home</a>
+      <a href="index.html"><span class="en">← Home</span><span class="ko">← 홈</span></a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-en" class="active" type="button" onclick="setLang('en')">EN</button>
+        <button id="btn-ko" type="button" onclick="setLang('ko')">KO</button>
+      </div>
     </nav>
   </div>
 
   <div class="wrap">
+    <!-- ===================== ENGLISH ===================== -->
+    <div class="en">
+    <header class="hero">
+      <div class="eyebrow">Boston Consulting Group · Seoul · 2022 – Present</div>
+      <h1>Project Portfolio</h1>
+      <p class="bio">A review of the projects I have delivered at BCG, each recorded as context &rarr; approach &rarr; deliverables &rarr; key takeaways.</p>
+      <div class="notice">
+        All content on this page is anonymized and generalized to protect confidentiality. It contains no client names, project code names, or specific figures or financial information.
+      </div>
+    </header>
+
+    <section id="quick-ref-en">
+      <h2>Quick Reference</h2>
+      <table class="qr">
+        <thead><tr><th>Period</th><th>Project</th><th class="hide-sm">Industry</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td class="yr">2026.08–</td><td><a href="#p20-en">Trading AI Execution Phase (Workflow Redesign &amp; Build)</a></td><td class="hide-sm">Trading</td><td>AI agent design &amp; build</td></tr>
+          <tr><td class="yr">2026.04–06</td><td><a href="#p21-en">AI Data Center Competitiveness for a Construction Firm</a></td><td class="hide-sm">Construction / EPC</td><td>New capability build-out</td></tr>
+          <tr><td class="yr">2026.01–04</td><td><a href="#p01-en">AI Transformation Master Plan for a Trading Company</a></td><td class="hide-sm">Trading</td><td>AI / AX strategy</td></tr>
+          <tr><td class="yr">2025.08–10</td><td><a href="#p03-en">Workforce Efficiency Transformation</a></td><td class="hide-sm">Undisclosed</td><td>HR transformation</td></tr>
+          <tr><td class="yr">2025.04–07</td><td><a href="#p02-en">AI Business Portfolio Restructuring for a Telecom Operator</a></td><td class="hide-sm">Telecom / AI</td><td>Portfolio strategy</td></tr>
+          <tr><td class="yr">2024.12–25.03</td><td><a href="#p04-en">Full Potential Program for a Recycled Materials Company</a></td><td class="hide-sm">Materials / Chemicals</td><td>FPP · Financial strategy</td></tr>
+          <tr><td class="yr">2024.09–11</td><td><a href="#p05-en">Pre-PMI HR Package for a Robotics Business Integration</a></td><td class="hide-sm">Appliances / Robotics</td><td>M&amp;A PMI · HR</td></tr>
+          <tr><td class="yr">2024.08–09</td><td><a href="#p06-en">Retail Business Transformation for a Securities Firm</a></td><td class="hide-sm">Financial services / Securities</td><td>Retail strategy · Organization</td></tr>
+          <tr><td class="yr">2024.07–08</td><td><a href="#p09-en">Client &amp; Channel Organization Design for a Securities Firm</a></td><td class="hide-sm">Financial services / Securities</td><td>Organization design · UHNW</td></tr>
+          <tr><td class="yr">2024.06–07</td><td><a href="#p07-en">Retained-Customer Management for a P&amp;C Insurer</a></td><td class="hide-sm">Financial services / Insurance</td><td>Customer strategy · Benchmarking</td></tr>
+          <tr><td class="yr">2024.03–05</td><td><a href="#p08-en">North America Strategy &amp; Government Loan Application for a Battery Materials Company</a></td><td class="hide-sm">Materials / Battery</td><td>Market modeling · Funding</td></tr>
+          <tr><td class="yr">2023.02–11</td><td><a href="#acct-en">Long-term Account with a Consumer Electronics Company (six projects)</a></td><td class="hide-sm">Consumer electronics</td><td>M&amp;A · New business · Strategy</td></tr>
+          <tr><td class="yr">2022.05–07</td><td><a href="#p18-en">Future Technology Investment Opportunities for a Construction Business</a></td><td class="hide-sm">Construction</td><td>Investment strategy · Technology screening</td></tr>
+          <tr><td class="yr">2022</td><td><a href="#p17-en">PMI for an Overseas Biotech Acquisition</a></td><td class="hide-sm">Consumer goods / Bio</td><td>M&amp;A PMI · Change management</td></tr>
+          <tr><td class="yr">2022.03–</td><td><a href="#p16-en">Private 5G Commercialization for a Display Company</a></td><td class="hide-sm">TMT</td><td>New business strategy · Proposal</td></tr>
+          <tr><td class="yr">2021.12–22.08</td><td><a href="#p19-en">Next-Commerce Strategy for a Multi-channel Retailer</a></td><td class="hide-sm">Retail / Commerce</td><td>Business model innovation</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="y2026-en">
+      <h2>2026</h2>
+
+      <div class="proj" id="p20-en">
+        <div class="head">
+          <h3>Trading AI Execution Phase (Workflow Redesign &amp; Build)</h3>
+          <span class="when">Aug 2026 – Present (ongoing)</span>
+        </div>
+        <div class="tags"><span class="tag">AI agent design &amp; build</span><span class="tag">Workflow redesign</span><span class="tag">Change management</span></div>
+
+        <h4>Context · Problem</h4>
+        <ul>
+          <li>Execution phase following the AI transformation master plan of a global trading conglomerate &mdash; a pilot to redesign the end-to-end trading deal workflow (origination &rarr; closing &rarr; execution) around AI agents and build it as a working system with a technology partner.</li>
+          <li>The scope shifted from company-wide direction to business-user processes, screens, and functions, demanding far deeper understanding of day-to-day trading work and close collaboration with developers.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① Process and business-user track owner (from the first phase):</strong> Ran as-is validation interviews and work shadowing with traders, and co-presented the detailed design review at a client workshop &mdash; aligning the business unit on a workspace-plus-chat UI architecture and a prioritized first-release scope.</li>
+          <li><strong>② Agent-based to-be design:</strong> Validated the detailed deal processes and, through agent-function validation interviews run jointly with the technology partner, defined where agents step in and what they do.</li>
+          <li><strong>③ Deal-closing workflow, designed and built:</strong> Specified the contract-drafting functions and UX (contract and settlement document formats) and owned the functional list handed to developers &mdash; built with the technology partner, now in development and testing.</li>
+          <li><strong>④ Business-user demo and feedback loop:</strong> Ran the client demo and turned business-user feedback into a release-by-release reflection plan agreed with the client and the technology partner, owning the functional-list baseline.</li>
+          <li><strong>⑤ Deal-execution workflow redesign:</strong> Redesigning the post-contract execution workflow from requirements up, defining scope options and functional requirements for the technology partner.</li>
+          <li><strong>⑥ Change-management transition guide:</strong> Led the transition guide ahead of user testing &mdash; dated switchover plan, migration of personal files, parallel-run rules with the legacy way of working, support channel, and FAQ.</li>
+        </ul>
+
+        <h4>Outcome · Current Status</h4>
+        <ul>
+          <li>Ongoing &mdash; the deal-closing workflow is in development and testing with the technology partner; the deal-execution redesign is moving from requirements into build scoping.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>From &ldquo;what to do&rdquo; to &ldquo;how to build it&rdquo; &mdash; development only moves when every screen and function is defined in the business users&rsquo; own language.</li>
+          <li>Bundling feedback into release-by-release plans, rather than fixing items one at a time, protected both the build schedule and user expectations.</li>
+          <li>Bridging business language and engineering language in a three-party setup of client, consultants, and technology partner.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p21-en">
+        <div class="head">
+          <h3>Strengthening AI Data Center Competitiveness for a Construction Firm</h3>
+          <span class="when">Apr – Jun 2026 (three months) · Final executive report</span>
+        </div>
+        <div class="tags"><span class="tag">AI DC · EPC competitiveness</span><span class="tag">Design capability internalization</span><span class="tag">Modular construction</span></div>
+
+        <h4>Context · Problem</h4>
+        <ul>
+          <li>With AI infrastructure demand surging, AI data center (DC) orders are rising sharply and owners&rsquo; core need has converged on shorter construction schedules &mdash; EPC competitiveness is increasingly defined by schedule-compression capability.</li>
+          <li>The client (a general contractor) engaged only from the detailed-design stage, focusing on constructability reviews &mdash; later design involvement and lower adoption of modular methods than leading EPC players.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① Structuring the key questions:</strong> Designed the research around a three-step logic: Why (need for the capability) &ndash; What (target capabilities) &ndash; How (sourcing path).</li>
+          <li><strong>② Domestic and global benchmarking with expert interviews:</strong> Validated, through expert interviews, when leading global EPC firms engage in design (from the scheme stage of basic design, reviewing MEP performance targets) and how broadly they apply modular methods (across all trades), and quantified the gap versus the client.</li>
+          <li><strong>③ Defining two schedule-compression levers:</strong> Internalizing design capability (joining early design reviews to propose performance-, schedule-, and cost-optimal options to owners) / adopting modular construction (off-site prefabrication and on-site assembly to minimize field work).</li>
+          <li><strong>④ Capability sourcing plan:</strong> Separated critical roles that require new hiring from areas that existing staff can cover through redeployment, and set criteria for building a pool of fabrication partners (yard size, transport equipment, etc.).</li>
+          <li><strong>⑤ Phased execution roadmap:</strong> Designed a three-stage roadmap &mdash; short term (talent acquisition, reorganization), mid term (internalizing core capabilities), long term (scaling new orders) &mdash; together with group-affiliate collaboration (design CoE, joint reviews with global partners).</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>The two levers (design internalization, modular construction) and the supporting three-stage roadmap were confirmed at the final executive report.</li>
+          <li>Also delivered execution-ready materials separating critical new-hire roles from redeployable areas, giving the client a basis to launch reorganization and hiring.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>The core output was breaking an abstract goal &mdash; &lsquo;internalize design capability&rsquo; &mdash; into a concrete definition of which design stage to engage in and with which capabilities.</li>
+          <li>Presented detailed execution levers (parallelizing design processes, surfacing construction interferences early) together with their schedule impact to raise feasibility.</li>
+          <li>Learned a practical approach to entering a new business: separating what must be newly hired from what existing staff can cover.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p01-en">
+        <div class="head">
+          <h3>AI Transformation Master Plan for a Trading Company</h3>
+          <span class="when">Jan – Apr 2026 (ten weeks) · Reported directly to the CEO</span>
+        </div>
+        <div class="tags"><span class="tag">AI / AX strategy</span><span class="tag">Infrastructure architecture</span><span class="tag">Investment roadmap</span></div>
+
+        <h4>Context · Problem</h4>
+        <ul>
+          <li>Three businesses &mdash; trading, development, and operations &mdash; each faced distinct structural limits: trading saw declining margins and know-how held tacitly by individuals; development faced intensifying competition and sharply lower success rates; operations remained labor-intensive.</li>
+          <li>A triple constraint: no data infrastructure, strict group-level security policies (limits on direct use of external LLMs), and a business structure in which AI returns are hard to scale.</li>
+          <li>Peers were already reaping results from large upfront investments &mdash; the question was not when to adopt, but how.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① Competitor benchmarking:</strong> Expert interviews on several domestic and global peers plus public-source analysis, organized by adoption status, results, and barriers in each area. Analyzed in depth one domestic peer&rsquo;s journey &mdash; initial resistance &rarr; executive-mandated usage and relaxed security policy &rarr; adoption &mdash; as the key reference for persuasion.</li>
+          <li><strong>② Bottom-up initiative collection:</strong> Gathered a long list of initiatives through dozens of practitioner interviews and working-group workshops, confirming that most were individual task-efficiency ideas.</li>
+          <li><strong>③ Top-down restructuring:</strong> Using a Deploy&ndash;Reshape&ndash;Invent framework, concluded the company needed Reshape-level change. Reinterpreted the long list into six AI themes grounded in business logic &mdash; for each theme, analyzed the current workflow &rarr; defined AI intervention points &rarr; designed the agent structure &rarr; quantified expected impact.</li>
+          <li><strong>④ Hybrid AI infrastructure design:</strong> A dual structure &mdash; sensitive data on internal small LLMs with DLP, general work selectively on external LLM APIs. Designed an integrated agent management framework (registry-based orchestration) and a three-step data pipeline (ingestion &rarr; security classification &rarr; AI-ready restructuring).</li>
+          <li><strong>⑤ Organization and investment roadmap:</strong> A reorganization expanding a small, ad-hoc AI task force into a permanent joint office (planning / development / change management), Change Agents in each business unit, and a phased multi-year investment roadmap.</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>The six AI themes, hybrid infrastructure architecture, permanent organization, and multi-year investment roadmap were approved by the CEO &mdash; the master plan moved into execution.</li>
+          <li>Led to the follow-on execution project, where the master plan&rsquo;s direction is being tested in real workflow redesign and system build.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>What the client valued most was not a catalogue of cases but the restructuring of a long list of initiatives around business logic.</li>
+          <li>Resolved the &ldquo;no data, no AI&rdquo; dilemma by running data build-out and AI adoption in parallel &mdash; start imperfect and improve in operation.</li>
+          <li>Frequent executive meetings throughout the engagement &mdash; securing top-down momentum made the difference.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="y2025-en">
+      <h2>2025</h2>
+
+      <div class="proj" id="p03-en">
+        <div class="head">
+          <h3>Workforce Efficiency Transformation</h3>
+          <span class="when">Aug – Oct 2025 · Two reports to the holding company</span>
+        </div>
+        <div class="tags"><span class="tag">HR transformation</span><span class="tag">Workforce sizing</span><span class="tag">Highly confidential</span></div>
+
+        <h4>Approach</h4>
+        <ul>
+          <li>Built an Excel model to size the appropriate headcount for each business segment, clearly separating hard-coded, linked, and calculated values so the model could be maintained and audited.</li>
+          <li>Fine-tuned workforce classification to reconcile with internal financial reporting &mdash; aligning each edge case (e.g., where special task-force staff are booked) with closing standards.</li>
+          <li>Prepared execution-readiness documents and the first and second holding-company reports, incorporating first-round feedback into the second.</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>Appropriate headcount and reduction targets by segment were finalized at the second holding-company report and handed over to execution through the readiness documents.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>A single inconsistent number can undermine trust in an entire holding-company report &mdash; consistency with closing figures was the project&rsquo;s lifeline.</li>
+          <li>Reduction targets were not a simple calculation; they balanced minimum operating staff, critical roles, and business continuity in each segment.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p02-en">
+        <div class="head">
+          <h3>AI Business Portfolio Restructuring for a Telecom Operator</h3>
+          <span class="when">Apr – Jul 2025 (about three months) · Three top-management reports</span>
+        </div>
+        <div class="tags"><span class="tag">AI portfolio</span><span class="tag">Business restructuring</span><span class="tag">KPI framework</span></div>
+
+        <h4>Context · Problem</h4>
+        <ul>
+          <li>Multiple AI business units operating in silos &mdash; a loss-making structure with net AI revenue well below labor cost, non-AI revenue counted as AI revenue, duplicated development of the same functions, and fragmented core engineering talent.</li>
+          <li>A structural weakness: external negotiations that require company-wide decisions (global partnerships, national-level programs) were handled at business-unit level.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① Full diagnosis:</strong> Inventoried dozens of business and technology components, clarified each unit&rsquo;s profitability using revenue, cost, and headcount data, and redefined AI revenue (net AI revenue vs. related revenue).</li>
+          <li><strong>② Global benchmarking:</strong> Built the case for an &ldquo;AI capability hub&rdquo; from big-tech AI organization consolidations and domestic platform players; built the case for phasing out underperforming services from beta metrics, operating costs, and the competitive landscape.</li>
+          <li><strong>③ Four-principle restructuring framework (core deliverable):</strong> Subtract (exit uncompetitive services, stop generic features) / Combine (create a company-wide AI control tower, consolidate duplicate development, form capability CoEs) / Redefine (reset each unit&rsquo;s mission) / Internalize (shift from heavy outsourcing to in-house development in phases). Applying these principles substantially consolidated the component portfolio.</li>
+          <li><strong>④ KPI redesign:</strong> B2C (monthly service responsiveness) / B2B (quarterly sales cycles) / R&amp;D (milestones plus external technology impact) &mdash; review cycles and metrics differentiated by business nature.</li>
+          <li><strong>⑤ Infrastructure spin-off review:</strong> For the capex-heavy data center business, external investment and exit options are key success factors &mdash; argued the limits of the parent-company structure using overseas telecom operators&rsquo; specialized-subsidiary cases.</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>The plan to consolidate components under the four principles and the business-specific KPI framework were approved at the third top-management report.</li>
+          <li>The infrastructure spin-off was reported separately as requiring further review and handed over as follow-on work outside the project scope.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>Proposing to stop a service just before launch was the hardest decision &mdash; we persuaded with data and the competitive landscape.</li>
+          <li>Not &ldquo;cutting&rdquo; but &ldquo;classifying by principle&rdquo; &mdash; the rationale and logical structure of the restructuring determined its acceptance.</li>
+          <li>Differentiating KPIs by business type was an unexpectedly well-received point.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="y2024-en">
+      <h2>2024 – 2025</h2>
+
+      <div class="proj" id="p04-en">
+        <div class="head">
+          <h3>Full Potential Program (FPP) for a Recycled Materials Company</h3>
+          <span class="when">Dec 2024 – Mar 2025 (about four months) · SteerCo and board reporting</span>
+        </div>
+        <div class="tags"><span class="tag">FPP</span><span class="tag">Demand modeling</span><span class="tag">EBITDA bridge</span></div>
+
+        <h4>Context</h4>
+        <ul>
+          <li>Demand for recycled materials is expected to surge as recycled-content mandates expand in Europe and the U.S. As a PE portfolio company, the client needed both a mid- to long-term growth strategy and an execution plan.</li>
+          <li>FPP is a BCG methodology that carries through from strategy to structured execution initiatives.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>Demand model (logic tree):</strong> A bottom-up structure breaking global demand down by product type &rarr; application &rarr; detailed formulas. Linked to growth in adjacent industries (e.g., automotive), with scenario sensitivity analysis. Hard-coded, linked, and calculated values separated for maintainability.</li>
+          <li><strong>Financial model:</strong> Linked each initiative&rsquo;s revenue uplift and cost savings directly to the EBITDA bridge &mdash; a one-to-one connection between strategic initiatives and financial results.</li>
+          <li><strong>Initiative architecture:</strong> A two-tier KPI system &mdash; company target KPIs (linked to EBITDA) and management KPIs (progress) &mdash; with initiatives organized by theme and timelines set by type.</li>
+          <li>Prepared separate SteerCo and board materials, each structured for its purpose and audience.</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>The execution plan, with EBITDA impact linked to each initiative, was approved by the board &mdash; going beyond strategy to establish the basis for launching execution.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>Managed an intensive executive reporting cycle over a short engagement.</li>
+          <li>Managing the interface between two separately run teams was also a challenge.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p05-en">
+        <div class="head">
+          <h3>Pre-PMI HR Package for a Robotics Business Integration</h3>
+          <span class="when">Sep – Nov 2024 · Pre-integration (Pre-PMI)</span>
+        </div>
+        <div class="tags"><span class="tag">M&amp;A PMI</span><span class="tag">HR integration</span><span class="tag">Compensation design</span></div>
+
+        <h4>Context</h4>
+        <ul>
+          <li>A large domestic corporate made a strategic investment in an overseas robotics start-up and set up an integrated entity &mdash; the task was to design the transfer of staff from the existing business organization.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① Transfer pool:</strong> Identified the candidate pool using three role- and product-based principles (roles where the company is more competitive / roles the investee struggles to hire / roles with expertise in the company&rsquo;s own products), and analyzed gaps against the investee&rsquo;s actual talent needs.</li>
+          <li><strong>② Compensation gap analysis and package design:</strong> Compared the two compensation structures (large corporate vs. stock-option-centric start-up), analyzed pay changes by level on actual data, estimated the expected value of sign-on bonuses and stock options, and designed a conditional return option. Used another company&rsquo;s case &mdash; where transfer rates fell far short without a return option &mdash; to prove the need.</li>
+          <li><strong>③ Communication and anchor strategy:</strong> Categorized employee concerns (pay / vision / culture / career) and designed tailored messages by talent type. Sequenced communication from informal soundings with influential anchor employees to the formal process.</li>
+          <li><strong>④ Target-company executive compensation:</strong> Identified the founders&rsquo; real need (liquidity for their holdings), set the offer range from global market practice, and designed allocation logic by role weight.</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>Finalized the Pre-PMI package &mdash; transfer pool, compensation package, communication strategy, and executive compensation &mdash; completing readiness ahead of the new entity&rsquo;s launch.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>The psychological barrier of moving from a large corporate to a start-up cannot be removed by pay alone &mdash; brand, belonging, and career concerns call for a layered response.</li>
+          <li>Gun-jumping risk (moving staff before merger clearance) &mdash; designed alternatives to manage the legal risk.</li>
+          <li>Surfaced items requiring legal review, such as tax issues, in the founders&rsquo; equity-liquidity negotiation.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p06-en">
+        <div class="head">
+          <h3>Retail Business Transformation for a Securities Firm</h3>
+          <span class="when">Aug – Sep 2024 · Two CEO reports</span>
+        </div>
+        <div class="tags"><span class="tag">Retail strategy</span><span class="tag">Digital organization</span><span class="tag">Corporate WM new business</span></div>
+
+        <h4>Context</h4>
+        <ul>
+          <li>Retail asset growth lagged peers &mdash; an approach combining an outside-in view, benchmarking of leaders, and organization design for execution.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① Leader benchmarking:</strong> A domestic leader&rsquo;s ultra-high-net-worth segmentation and dedicated channel; an overseas brokerage&rsquo;s split between lead generation and sales.</li>
+          <li><strong>② Three digital operating models:</strong> A data analytics unit (on-demand analysis for the business) / an agile experimentation unit (end-to-end from problem definition &rarr; ROI analysis &rarr; development) / a Growth unit (four teams with independent KPIs: customer experience, acquisition, cross-sell, membership) &mdash; based on global retail brokerage cases. Diagnosing the existing data team&rsquo;s reality (mostly simple query extraction) proved effective in making the case for change.</li>
+          <li><strong>③ Corporate WM (B2B2C) new business:</strong> Benchmarked a global IB&rsquo;s workplace wealth management, designed a model leveraging the IB network, and a two-track strategy (equity compensation solution + retirement pension solution).</li>
+          <li><strong>④ Five transformation initiatives and reorganization:</strong> Control tower / dedicated UHNW channel / lead&ndash;advisory split / Growth&ndash;Data&ndash;Agile units / corporate WM &mdash; each linked down to &ldquo;who does what.&rdquo;</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>The five initiatives and the reorganization were finalized through two CEO reports, concluding with an execution roadmap tied to accountable owners.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>Linking strategy and organizational change one-to-one was the differentiator for feasibility.</li>
+          <li>A high-density CEO pack &mdash; training in concise yet substantive reporting.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p09-en">
+        <div class="head">
+          <h3>Client &amp; Channel Organization Design for a Securities Firm</h3>
+          <span class="when">Jul – Aug 2024</span>
+        </div>
+        <div class="tags"><span class="tag">Organization design</span><span class="tag">UHNW</span><span class="tag">Channel alignment</span></div>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① UHNW segmentation:</strong> Family offices / new wealth / established wealth / digital affluent, each mapped to dedicated channels and organizations.</li>
+          <li><strong>② Historical analysis of leaders&rsquo; organizational evolution:</strong> Rather than a point-in-time org chart, analyzed a three-stage evolution over several years (offline-centric &rarr; digital unit spun out &rarr; core client segments differentiated) and its drivers to derive the client&rsquo;s direction.</li>
+          <li><strong>③ Client&ndash;Product&ndash;Channel (CPC) alignment:</strong> Matched suitable products and channels to each asset tier &mdash; with the digital app as the foundation for every touchpoint and offline and digital channels aligned by segment.</li>
+          <li><strong>④ Corporate WM model comparison:</strong> Compared IB-led and retail-led models, assessed fit with the client&rsquo;s capabilities, and listed potential corporate clients.</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>Finalized the UHNW-based channel and organization structure and the CPC alignment, and delivered them to the client.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>Organizational benchmarking must look at the context of evolution, not the current org chart &mdash; a lens gained on this project.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p07-en">
+        <div class="head">
+          <h3>Retained-Customer Management Benchmarking for a P&amp;C Insurer</h3>
+          <span class="when">Jun – Jul 2024 (six weeks) · Workshop + final report</span>
+        </div>
+        <div class="tags"><span class="tag">Customer strategy</span><span class="tag">Benchmarking</span><span class="tag">CRM</span></div>
+
+        <h4>Context</h4>
+        <ul>
+          <li>In an insurance market where very low birth rates and saturation make new customer acquisition structurally difficult, the new accounting standard (IFRS 17) makes improvements in the in-force book directly visible in financial results &mdash; raising the financial value of retained-customer management.</li>
+          <li>Despite a large customer base, the client had no single customer view, and customer management had been left to individual agents.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① Making the case:</strong> Used a domestic e-commerce player&rsquo;s successful shift toward retention to argue that retention offers a far larger efficiency gain than acquisition.</li>
+          <li><strong>② Global and cross-industry benchmarking:</strong> A European insurer&rsquo;s customer tiering model (strategy, operations, and sales sharing a single view; tiered benefits and churn steering; weights adjusted to market conditions) / a global insurer&rsquo;s ML-based customer value segmentation and next-best-offer model / a domestic card issuer&rsquo;s tag-based data marketing (behavioral tags &rarr; propensity indices &rarr; AI recommendations) / a financial platform&rsquo;s centralized affiliate data.</li>
+          <li><strong>③ Implications:</strong> Proposed running a granular typology for internal analysis separately from a simple tier system for company-wide communication and execution.</li>
+          <li><strong>④ Three strategic initiatives (quick wins executable within the year):</strong> Channel choice at each customer-journey pain point / a new family membership (tier structure, benefits, churn-prevention mechanism) / a PLCC partnership with an affiliated card issuer (purchase-data-based customer insight plus partner benefits).</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>Following workshop ideation, the three initiatives (channel choice, family membership, PLCC partnership) were finalized at the final report.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>Cross-industry cases (e-commerce, cards, platforms) opened the insurer&rsquo;s imagination &mdash; peer benchmarking alone is not enough.</li>
+          <li>The family membership was a creative, industry-first type of idea &mdash; requiring every family member&rsquo;s consent worked as a churn-prevention mechanism.</li>
+          <li>The two-step structure &mdash; ideation at the workshop, refinement at the final report &mdash; worked well.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p08-en">
+        <div class="head">
+          <h3>North America Strategy &amp; Government Loan Application for a Battery Materials Company</h3>
+          <span class="when">Mar – May 2024</span>
+        </div>
+        <div class="tags"><span class="tag">Market modeling</span><span class="tag">Government incentives</span><span class="tag">English-language application</span></div>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① Demand model (logic tree):</strong> Broke global demand down by product type &rarr; application &rarr; detailed formulas (e.g., material use per unit of output &times; output of the end product). Modeled demand for high-value differentiated products separately.</li>
+          <li><strong>② Supply model:</strong> Built the supply outlook from each supplier&rsquo;s North American capacity &times; utilization by product &times; yield &times; ramp-up assumptions.</li>
+          <li><strong>③ Investment ROI model:</strong> Based on production scale, selling prices, and capex/opex structure, with scenarios with and without government subsidies.</li>
+          <li><strong>④ U.S. Department of Energy loan program application:</strong> Drafted the pre-application and the full application (English and Korean) &mdash; business overview, technology competitiveness, market outlook, financial plan, and job creation &mdash; and built the case for meeting the local-production requirements of U.S. industrial policy (IRA).</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>Completed and submitted the full loan application along with an investment feasibility analysis built on the demand, supply, and ROI models &mdash; supporting the client&rsquo;s North American investment decision and funding application.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>Writing a government application to global standards in English &mdash; an entirely different grammar from consulting reports.</li>
+          <li>Clear positioning of the differentiated technology was essential to justify government support.</li>
+          <li>Understanding the structure of U.S. industrial policy was a key variable in judging investment feasibility.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="y2023-en">
+      <h2>2023 — Long-term Account</h2>
+
+      <div class="proj" id="acct-en">
+        <div class="head">
+          <h3>Long-term Account with a Global Consumer Electronics Company</h3>
+          <span class="when">Feb – Nov 2023 · Six consecutive projects</span>
+        </div>
+        <div class="tags"><span class="tag">M&amp;A advisory</span><span class="tag">CDD</span><span class="tag">New business strategy</span></div>
+        <p class="desc">An account of six consecutive projects spanning M&amp;A, new business, and business strategy for a global consumer electronics company over roughly ten months.</p>
+
+        <div class="sub">
+          <h5>#1 — Business Asset Divestiture Strategy <span class="when">(Feb 2023)</span></h5>
+          <ul>
+            <li>Analyzed divestiture scenarios for a specific business asset &mdash; anticipated deal challenges (valuation gaps, stakeholder reactions) and resolution paths.</li>
+            <li>The account&rsquo;s first project &mdash; the starting point of the M&amp;A advisory relationship.</li>
+            <li><strong>Outcome:</strong> Delivered divestiture scenarios and the anticipated deal challenges with responses, launching an account relationship that continued through five more projects.</li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h5>#2 — Commercial Due Diligence (CDD) on a Smart Home Company, Round 1 <span class="when">(Mar – May 2023)</span></h5>
+          <ul>
+            <li>Two phases: Phase 1 (market structure, target competitiveness, strategic fit; CFO report) &rarr; Phase 2 (deep dive on key uncertainties, synergy quantification, draft deal structure).</li>
+            <li>Learned to run a CDD that deepens analysis progressively with each decision stage.</li>
+            <li>As a linked workstream, analyzed the energy-efficiency solutions (heat pump) market &mdash; which later led to the energy business strategy project.</li>
+            <li><strong>Outcome:</strong> Completed Phase 2 and delivered synergy quantification and a draft deal structure; after the CFO report, the work moved to the next stage of review.</li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h5>#3 — Synergy Review with an HVAC Company <span class="when">(Apr 2023)</span></h5>
+          <ul>
+            <li>Analyzed synergy potential with an HVAC company &mdash; quantified technology, revenue, and cost synergies item by item, with explicit assumptions and rationale.</li>
+            <li>Prepared separate communication materials for a private equity fund &mdash; an investor framing (value-creation case, exit scenarios, risks) distinct from a strategy report.</li>
+            <li><strong>Outcome:</strong> Finalized the itemized synergy quantification and investor materials; the synergy review closed and moved on to subsequent deal discussions.</li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h5>#4 — New Business Strategy for a Digital Signage Division <span class="when">(Jun – Aug 2023)</span></h5>
+          <ul>
+            <li>Hardware-centric growth had hit its limits &rarr; the task was expanding into software, services, and new business models. Defined seven business areas based on signage use cases and derived three focus areas through a market attractiveness&ndash;fit matrix.</li>
+            <li><strong>Advertising &mdash; &ldquo;Double Wing&rdquo; strategy:</strong> Simultaneously entering digital out-of-home ad tech (first as a supply-side platform, then expanding) and operating media on the install base (hardware provided free &rarr; ad monetization). Demonstrated revenue potential with global and domestic media-operator cases.</li>
+            <li><strong>Exhibition &amp; art:</strong> Two models &mdash; content brokerage and venue operation &mdash; with a low-risk entry through consortium investment.</li>
+            <li><strong>Content management system:</strong> Defined as a core enabler linking hardware and services rather than a standalone business.</li>
+            <li>Three-stage reporting (CSO twice &rarr; CEO once) &mdash; learned that each audience expects something different (analytical review vs. execution decision).</li>
+            <li><strong>Outcome:</strong> The three focus areas (advertising, exhibition &amp; art, content management system) and the Double Wing advertising strategy were finalized at the CEO report.</li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h5>#5 — Energy Business Strategy Review <span class="when">(Sep – Oct 2023)</span></h5>
+          <ul>
+            <li>Explored opportunities in the energy business and delivered a final report &mdash; building on the earlier heat pump market analysis and energy-related discussions in the signage project.</li>
+            <li><strong>Outcome:</strong> Completed the final report on promising energy opportunities; discussions continued into the account&rsquo;s next project (overseas CDD, round 2).</li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h5>#6 — Smart Home CDD, Round 2 · On-site Overseas Due Diligence <span class="when">(Oct – Nov 2023)</span></h5>
+          <ul>
+            <li>CDD on a European smart home IoT start-up &mdash; on-site office visit and founder interviews (my first on-the-ground overseas CDD).</li>
+            <li>Quantitatively compared the target&rsquo;s core strengths (device connection speed, developer ecosystem) with the client&rsquo;s as the foundation for the synergy case.</li>
+            <li>Built the logic to adjust the target&rsquo;s valuation ask through stand-alone growth analysis under three scenarios (conservative / base / optimistic).</li>
+            <li>Quantified synergies (development cost savings + new revenue opportunities) and designed the deal structure &mdash; initial stake, scenario-based value range, performance-linked valuation of the remaining stake, and key-talent lock-up.</li>
+            <li>Three-stage reporting: business unit head &rarr; CFO &rarr; CEO. On site, found that the founders&rsquo; real priority was preserving their culture rather than money &mdash; reflected in the PMI design.</li>
+            <li><strong>Outcome:</strong> The deal structure &mdash; initial stake, scenario-based value range, key-talent lock-up &mdash; was finalized at the CEO report, concluding the relationship as the account&rsquo;s final project.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="y2022-en">
+      <h2>2022</h2>
+
+      <div class="proj" id="p18-en">
+        <div class="head">
+          <h3>Future Technology Investment Opportunities for a Construction Business</h3>
+          <span class="when">May – Jul 2022 (seven weeks)</span>
+        </div>
+        <div class="tags"><span class="tag">Investment strategy</span><span class="tag">Technology screening</span><span class="tag">Portfolio design</span></div>
+
+        <h4>Context</h4>
+        <ul>
+          <li>Amid the construction industry&rsquo;s vicious cycle (low profitability &rarr; focus on immediate issues &rarr; under-preparation for the future), identified promising technology areas and target companies in response to digitalization, decarbonization, and de-lock-in trends.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>Process:</strong> Technology long list &rarr; technology readiness level (TRL) assessment &rarr; future-value assessment &rarr; core technology selection &rarr; linkage to the client&rsquo;s business &rarr; promising companies &rarr; investment-fit analysis &rarr; portfolio design.</li>
+          <li><strong>Area I &mdash; Construction digital (ConTech / PropTech):</strong> Classified ten technology areas, mapped hundreds of companies by investment stage, and deep-dived into digital-twin design and real-time construction management.</li>
+          <li><strong>Area II &mdash; New construction materials:</strong> Selected six materials (graphene, perovskite, aerogel, etc.) through an innovation&ndash;maturity matrix and reviewed global investment candidates for each.</li>
+          <li><strong>Area III &mdash; Hydrogen:</strong> Analyzed every technology area across the hydrogen value chain &rarr; selected a shortlist of investable technologies by TRL. Focused on novel electrolysis, liquefied storage, and turbine retrofits (synergy with the client&rsquo;s EPC capabilities), with CCUS as an additional review.</li>
+          <li>Prioritized investments by their linkage to existing initiatives (a green hydrogen MOU) and capabilities (EPC).</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>Finalized TRL-based priority investment areas and a target company list as a portfolio and delivered them to the client.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>Learned to apply the TRL framework to real investment decisions.</li>
+          <li>Collaborated with global expert groups (greentech, industrial goods, deep tech) &mdash; experience managing overseas expert input.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p17-en">
+        <div class="head">
+          <h3>PMI for an Overseas Biotech Acquisition</h3>
+          <span class="when">2022 (short-term)</span>
+        </div>
+        <div class="tags"><span class="tag">M&amp;A PMI</span><span class="tag">Change management</span><span class="tag">Cross-border</span></div>
+
+        <h4>Context · Approach</h4>
+        <ul>
+          <li>Supported PMI in a special situation: a domestic consumer goods company acquiring full ownership of a U.S.-listed biotech (delisting, with the existing management exiting).</li>
+          <li>Three core issues: retaining key talent amid a leadership vacuum / commercial viability of pipeline technologies / sales strategy.</li>
+          <li>Customized BCG&rsquo;s standard PMI playbook (change management + culture integration) to the situation &mdash; bridging the cultural gap between a Korean conglomerate and a U.S. biotech, identifying critical talent and designing compensation, and an early-integration communication plan.</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>Executed key-talent retention measures and an integration communication plan through the customized playbook, managing the leadership-vacuum risk.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>An entry point to the basics of clinical and regulatory approval processes in biotech.</li>
+          <li>Compared with the later robotics Pre-PMI project, it shows the flexibility of PMI methodology &mdash; same playbook, entirely different context.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p16-en">
+        <div class="head">
+          <h3>Private 5G Commercialization Strategy for a Display Company</h3>
+          <span class="when">Mar 2022 – · Proposal stage</span>
+        </div>
+        <div class="tags"><span class="tag">TMT</span><span class="tag">B2B telecom</span><span class="tag">New business</span></div>
+
+        <h4>Approach</h4>
+        <ul>
+          <li>Reviewed a manufacturer&rsquo;s diversification into private 5G (enterprise-dedicated networks) &mdash; built the proposal (key objectives, initial hypotheses, approach, team structure).</li>
+          <li>Analyzed the private 5G value chain (spectrum &rarr; radio access network &rarr; core &rarr; edge &rarr; devices &rarr; services) and compiled B2B telecom references.</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>Concluded at the proposal stage &mdash; delivered the proposal and initial commercialization direction to the client.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>First experience in TMT and B2B telecom &mdash; groundwork for the later telecom AI portfolio project.</li>
+        </ul>
+      </div>
+
+      <div class="proj" id="p19-en">
+        <div class="head">
+          <h3>Next-Commerce Strategy for a Multi-channel Retailer</h3>
+          <span class="when">Dec 2021 – Aug 2022 (about nine months)</span>
+        </div>
+        <div class="tags"><span class="tag">Retail strategy</span><span class="tag">Business model innovation</span><span class="tag">B2B platform</span></div>
+
+        <h4>Context</h4>
+        <ul>
+          <li>Three structural pressures &mdash; channel power weakening as retail moved online, fragmentation of brand markets, and the difficulty of profiting from distribution margins alone. Core hypothesis: expand beyond a sales channel into B2B value for brands.</li>
+        </ul>
+
+        <h4>Approach</h4>
+        <ul>
+          <li><strong>① Needs analysis by brand type (owned module):</strong> Classified brands into five types by market position (large-corporate premium / mid-size high-involvement / small high-involvement / large-corporate low-involvement / vertical platforms), and matched each type&rsquo;s core needs to the client&rsquo;s value proposition through in-depth interviews.</li>
+          <li><strong>② Global retail media cases:</strong> E-commerce ad platforms, store-based retail media, premium-space branding, concept-based marketing support by vertical channels, and more.</li>
+          <li><strong>③ Structural analysis of internal initiatives:</strong> Analyzed past content-commerce and co-planning efforts to diagnose why they only half-succeeded, through the lenses of connection (organization, ways of working) and capacity (channels, data, planning capability).</li>
+          <li><strong>④ Seven platform business models:</strong> Distribution fees / marketing slots / CRM / data / traffic acquisition / external channel links / influencer links &mdash; mapped against brand needs.</li>
+        </ul>
+
+        <h4>Outcome · Deliverables</h4>
+        <ul>
+          <li>Delivered the seven platform business models and the brand-needs mapping framework, concluding a long engagement with a foundation for the client&rsquo;s new business strategy.</li>
+        </ul>
+
+        <h4>Key Takeaways</h4>
+        <ul>
+          <li>My first large project after joining and my first owned analysis module (brand needs analysis).</li>
+          <li>The core logic connected the essence of TV commerce (the value of informative formats) with digital marketing trends.</li>
+          <li>The concept designed then was an early version of the trend later realized as the retail media network market.</li>
+        </ul>
+      </div>
+    </section>
+    </div><!-- /en -->
+
+    <!-- ===================== KOREAN ===================== -->
+    <div class="ko">
     <header class="hero">
       <div class="eyebrow">Boston Consulting Group · Seoul · 2022 – Present</div>
       <h1>Project Portfolio</h1>
@@ -123,7 +744,7 @@
       <table class="qr">
         <thead><tr><th>기간</th><th>프로젝트</th><th class="hide-sm">산업</th><th>유형</th></tr></thead>
         <tbody>
-          <tr><td class="yr">2026.05–</td><td><a href="#p20">종합상사 트레이딩 AI 실행 단계 (Agent 설계)</a></td><td class="hide-sm">상사/트레이딩</td><td>AI Agent 설계 · 실행</td></tr>
+          <tr><td class="yr">2026.08–</td><td><a href="#p20">종합상사 트레이딩 AI 실행 단계 (업무 재설계 · 개발)</a></td><td class="hide-sm">상사/트레이딩</td><td>AI Agent 설계 · 개발</td></tr>
           <tr><td class="yr">2026.04–06</td><td><a href="#p21">건설사 AI 데이터센터 사업 경쟁력 강화</a></td><td class="hide-sm">건설/EPC</td><td>신사업 역량 강화</td></tr>
           <tr><td class="yr">2026.01–04</td><td><a href="#p01">종합상사 AI 전환 마스터플랜</a></td><td class="hide-sm">상사/트레이딩</td><td>AI/AX 전략</td></tr>
           <tr><td class="yr">2025.08–10</td><td><a href="#p03">인력 효율화 트랜스포메이션</a></td><td class="hide-sm">비공개</td><td>HR Transformation</td></tr>
@@ -148,36 +769,37 @@
 
       <div class="proj" id="p20">
         <div class="head">
-          <h3>종합상사 트레이딩 AI 실행 단계 (Agent 설계)</h3>
-          <span class="when">2026.05 – 현재 (진행중)</span>
+          <h3>종합상사 트레이딩 AI 실행 단계 (업무 재설계 · 개발)</h3>
+          <span class="when">2026.08 – 현재 (진행중)</span>
         </div>
-        <div class="tags"><span class="tag">AI Agent 설계</span><span class="tag">프로세스 진단</span><span class="tag">실행 단계</span></div>
+        <div class="tags"><span class="tag">AI Agent 설계 · 개발</span><span class="tag">업무 재설계</span><span class="tag">변화관리</span></div>
 
         <h4>배경 · 문제</h4>
         <ul>
-          <li>앞서 수행한 AI 전환 마스터플랜의 후속 실행 단계 — 마스터플랜에서 정의한 AI Theme을 실제 사업 단위(트레이딩 부문)의 업무에 맞는 Agent/Task/Skill 단위로 구체화하고 실행에 착수.</li>
-          <li>전사 단위의 방향성 설계에서 특정 사업 단위의 실제 업무 프로세스 수준 설계로 스코프가 전환되며, 훨씬 세밀한 현업 이해가 요구됨.</li>
+          <li>글로벌 종합상사의 AI 전환 마스터플랜 후속 실행 단계 — 트레이딩 사업의 딜 전 과정(기회 발굴 → 체결 → 이행)을 AI Agent 기반으로 재설계하고, 기술 파트너와 함께 실제 시스템으로 구현하는 Pilot.</li>
+          <li>전사 방향성 설계에서 현업 프로세스와 화면·기능 수준의 설계로 스코프가 전환되며, 훨씬 세밀한 현업 이해와 개발 조직과의 긴밀한 협업이 요구됨.</li>
         </ul>
 
         <h4>수행 · 방법론</h4>
         <ul>
-          <li><strong>① 업무 프로세스 정밀 진단:</strong> 여러 대륙에 흩어진 지역별 트레이딩 조직 대상 실무 인터뷰를 통해 As-Is 업무 흐름(주체·역할·의사결정·활용 데이터·핵심 산출물)을 세분화하여 정리.</li>
-          <li><strong>② Domain–Task–Skill 3단 Agent 아키텍처 설계:</strong> 마스터플랜에서 정의한 Theme을 다수의 Domain Agent–Task Agent–Skill 단위로 구체화 — 예: 딜 메이킹 영역의 문의·오퍼 자동 정리 Agent(다채널 인바운드 정보 자동 수집·정규화).</li>
-          <li><strong>③ 업무 자동화 난이도 분류 프레임:</strong> 완전 자동화(AI가 End-to-End 수행 + 사람은 최소 검수) 등 자동화 가능 수준별 업무 유형 구분 체계 수립.</li>
-          <li><strong>④ 이해관계자 협업 구조 설계:</strong> 클라이언트·기술 파트너 간 역할 분담과 핵심 고려사항을 카테고리별로 트래킹하며 우선순위·진행 상태 관리.</li>
-          <li><strong>⑤ 경영진 설득 자료:</strong> 실행 성과를 보여주는 Process Innovation 샘플 장표를 제작해 경영진 보고에 활용.</li>
+          <li><strong>① 프로세스·현업 트랙 오너 (초기 단계부터):</strong> 현업 대상 As-Is 검증 인터뷰와 섀도잉을 운영하고, 현업 워크샵에서 세부 설계 검토를 공동 발표 — 워크스페이스 본체 + 챗 보조 UI 구조와 첫 구현 범위의 우선순위를 합의.</li>
+          <li><strong>② Agent 기반 To-Be 설계:</strong> 딜 세부 프로세스를 검증하고, 기술 파트너와 공동으로 진행한 Agent 기능 검증 인터뷰를 통해 Agent가 개입할 업무와 기능 범위를 정의.</li>
+          <li><strong>③ 딜 체결 워크플로 설계 · 개발:</strong> 계약 파트(계약서·성약서 작성)의 기능과 UI/UX를 구체화하고 개발자에게 넘기는 기능 리스트를 주관 — 기술 파트너와 함께 개발, 현재 개발·테스트 단계.</li>
+          <li><strong>④ 현업 시연 · 피드백 반영 체계:</strong> 화면 시연을 직접 진행하고, 현업 피드백을 차수별 반영 계획으로 묶어 고객·기술 파트너와 합의, 기능 리스트 Baseline을 관리.</li>
+          <li><strong>⑤ 딜 이행 워크플로 재설계:</strong> 계약 이후의 이행 업무를 요구사항부터 다시 정의하고, 범위 옵션과 기능 요구사항을 기술 파트너向으로 정리.</li>
+          <li><strong>⑥ 변화관리 전환 가이드:</strong> 사용자 테스트를 앞두고 전환 일정, 개인 파일 이관, 기존 방식과의 병행 규칙, 문의 창구, FAQ를 담은 전환 가이드를 주관.</li>
         </ul>
 
         <h4>결론 · 현재 상태</h4>
         <ul>
-          <li>진행중인 프로젝트로 최종 결론은 아직 — 다지역 인터뷰를 통해 Domain/Task/Skill 아키텍처 초안을 확정하고, 이해관계자 트래커 기반으로 우선 실행할 Pilot 영역을 선정하는 단계까지 진척.</li>
+          <li>진행중 — 딜 체결 워크플로는 기술 파트너와 개발·테스트 단계, 딜 이행은 재설계한 요구사항을 바탕으로 개발 범위를 구체화하는 단계.</li>
         </ul>
 
         <h4>기억 포인트</h4>
         <ul>
-          <li>마스터플랜 단계의 "무엇을 할 것인가"에서 실행 단계의 "어떻게 만들 것인가"로 넘어가며 요구되는 디테일의 수준이 확연히 달라짐을 체감.</li>
-          <li>여러 대륙에 흩어진 현업 조직 인터뷰 일정을 조율하는 트래커 운영 경험.</li>
-          <li>클라이언트뿐 아니라 외부 기술 파트너까지 포함한 3자 협업 구조에서의 역할 조정 경험.</li>
+          <li>"무엇을 할 것인가"에서 "어떻게 만들 것인가"로 — 화면 한 장, 기능 하나까지 현업의 말로 정의해야 개발이 움직임을 체감.</li>
+          <li>피드백을 건건이 반영하지 않고 차수별 반영 계획으로 묶어 합의한 것이 개발 일정과 현업 기대를 함께 지킨 장치.</li>
+          <li>고객·컨설팅·기술 파트너가 함께하는 협업 구조에서 업무 언어와 개발 언어를 잇는 역할.</li>
         </ul>
       </div>
 
@@ -704,13 +1326,29 @@
       </div>
     </section>
 
+    </div><!-- /ko -->
+
     <footer>
-      <div>&copy; <span id="year"></span> 송수빈 — 본 페이지는 개인 복기용으로, 모든 내용은 익명화·일반화되어 있습니다.</div>
+      <div><span class="en">&copy; <span class="year"></span> Song Subeen — a personal review page; all content is anonymized and generalized.</span><span class="ko">&copy; <span class="year"></span> 송수빈 — 본 페이지는 개인 복기용으로, 모든 내용은 익명화·일반화되어 있습니다.</span></div>
     </footer>
   </div>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    function setLang(lang) {
+      document.body.classList.toggle('lang-ko', lang === 'ko');
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    (function () {
+      var saved;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var initial = saved || (navigator.language && navigator.language.toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+      setLang(initial);
+      var y = new Date().getFullYear();
+      document.querySelectorAll('.year').forEach(function (el) { el.textContent = y; });
+    })();
   </script>
 </body>
 </html>
